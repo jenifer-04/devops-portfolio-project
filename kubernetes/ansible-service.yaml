@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: portfolio-ansible-service
+spec:
+  type: NodePort
+  selector:
+    app: portfolio-ansible
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30082

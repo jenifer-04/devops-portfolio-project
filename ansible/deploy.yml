@@ -1,0 +1,39 @@
+---
+- name: Deploy DevOps Portfolio Application
+  hosts: localhost
+  connection: local
+  vars:
+    app_name: "portfolio-ansible"
+    image_name: "devops-app"
+    image_tag: "v1"
+    namespace: "devops-ansible"
+    
+  tasks:
+    - name: Create Kubernetes namespace
+      community.kubernetes.k8s:
+        name: "{{ namespace }}"
+        kind: Namespace
+        state: present
+        
+    - name: Deploy Kubernetes Deployment
+      community.kubernetes.k8s:
+        src: "../kubernetes/ansible-deployment.yaml"
+        state: present
+        namespace: "{{ namespace }}"
+        
+    - name: Deploy Kubernetes Service
+      community.kubernetes.k8s:
+        src: "../kubernetes/ansible-service.yaml"
+        state: present
+        namespace: "{{ namespace }}"
+        
+    - name: Verify deployment status
+      community.kubernetes.k8s_info:
+        kind: Deployment
+        name: "{{ app_name }}"
+        namespace: "{{ namespace }}"
+      register: deployment_result
+      
+    - name: Display deployment info
+      debug:
+        msg: "Application deployed successfully! Access via: kubectl port-forward -n {{ namespace }} service/{{ app_name }}-service 8082:80"

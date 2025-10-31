@@ -1,0 +1,44 @@
+# Make sure you're in the app directory
+cd ~/devops-project/app
+
+# Create Dockerfile
+cat > Dockerfile << 'EOF'
+FROM nginx:alpine
+COPY index.html /usr/share/nginx/html/
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
+EOF
+
+# Create index.html
+cat > index.html << 'EOF'
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DevOps Portfolio</title>
+    <style>
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            margin: 0; padding: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container { 
+            max-width: 800px; 
+            margin: 0 auto; 
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+        }
+        h1 { text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 DevOps Portfolio</h1>
+        <p>Running on Docker Desktop Kubernetes</p>
+        <p><strong>Time:</strong> <span id="time"></span></p>
+    </div>
+    <script>document.getElementById('time').textContent = new Date().toLocaleString();</script>
+</body>
+</html>
+EOF
